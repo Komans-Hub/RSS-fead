@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Frontpage — Your personalized RSS and Atom feed reader" />
+    <title>Frontpage</title>
+    <!--
+      Theme init: runs synchronously before any paint so there is no
+      flash-of-light-theme (FOLT). Reads the persisted auth store from
+      localStorage — the same key Zustand persist uses — and sets
+      data-theme on <html> before the browser renders a single pixel.
+      Kept intentionally tiny: no dependencies, no module system.
+    -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('frontpage-auth');
+          if (raw) {
+            var state = JSON.parse(raw);
+            var theme = state && state.state && state.state.user &&
+                        state.state.user.preferences &&
+                        state.state.user.preferences.theme;
+            if (theme === 'dark')  { document.documentElement.setAttribute('data-theme', 'dark'); }
+            if (theme === 'light') { document.documentElement.setAttribute('data-theme', 'light'); }
+            // 'system' or missing → no attribute; CSS media query handles it
+          }
+        } catch (e) { /* corrupted storage — silently ignore, React will recover */ }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

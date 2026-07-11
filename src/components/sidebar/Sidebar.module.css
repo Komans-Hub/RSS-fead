@@ -1,0 +1,229 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-3) 0 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Section ─────────────────────────────────── */
+.section {
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.sectionLabel {
+  font-size: 10px;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.08em;
+  color: var(--color-text-tertiary);
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  user-select: none;
+}
+
+.emptyNote {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  padding: var(--space-2) var(--space-2);
+}
+
+/* ── Primary nav items ───────────────────────── */
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  text-decoration: none;
+  transition: background-color 0.1s, color 0.1s;
+  cursor: pointer;
+}
+.navItem:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+.active {
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent) !important;
+  font-weight: var(--font-semibold);
+}
+.active .navIcon { color: var(--color-accent); }
+
+.navIcon {
+  color: inherit;
+  flex-shrink: 0;
+}
+.navLabel {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Category group ───────────────────────────── */
+.catGroup {
+  margin-bottom: 1px;
+}
+
+.catRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 3px var(--space-1) 3px 0;
+  border-radius: var(--radius-md);
+}
+.catRow:hover { background-color: var(--color-bg-tertiary); }
+
+.catToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+  transition: color 0.1s;
+}
+.catToggle:hover { color: var(--color-text-primary); }
+
+.catBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.catDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.catName {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+/* ── Feed row ─────────────────────────────────── */
+.feedRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 3px var(--space-2) 3px var(--space-2);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  transition: background-color 0.1s, color 0.1s;
+  min-height: 26px;
+}
+.feedRow:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+.feedIndented { padding-left: calc(var(--space-2) + 18px + var(--space-1)); }
+.feedActive {
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent) !important;
+}
+
+.feedName {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.errorIcon { color: var(--color-error); flex-shrink: 0; }
+.staleIcon { color: var(--color-warning); flex-shrink: 0; }
+
+/* ── Health bar ───────────────────────────────── */
+.healthBar {
+  margin-top: auto;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.health {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+.health[data-status='healthy'] { color: var(--color-success); }
+.health[data-status='warning'] { color: var(--color-warning); }
+.health[data-status='error']   { color: var(--color-error); }
+
+/* ── Section header with action ──────────────── */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-2) var(--space-1);
+}
+.sectionAction {
+  display: flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  transition: color 0.1s, background-color 0.1s;
+}
+.sectionAction:hover { color: var(--color-accent); background-color: var(--color-bg-tertiary); }
+
+/* ── Add first feed CTA ──────────────────────── */
+.addFirstFeed {
+  display: flex; align-items: center; gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  border-radius: var(--radius-md);
+  transition: background-color 0.1s;
+}
+.addFirstFeed:hover { background-color: var(--color-accent-subtle); }
+
+/* ── Sidebar actions row ─────────────────────── */
+.actions {
+  padding: 0 var(--space-3) var(--space-3);
+}
+.actionBtn {
+  display: flex; align-items: center; gap: var(--space-2);
+  width: 100%; padding: var(--space-2) var(--space-2);
+  font-size: var(--text-xs); font-weight: var(--font-medium);
+  color: var(--color-text-tertiary);
+  border-radius: var(--radius-md);
+  transition: color 0.1s, background-color 0.1s;
+}
+.actionBtn:hover { color: var(--color-text-primary); background-color: var(--color-bg-tertiary); }
+
+/* ── Feed row edit button ─────────────────────── */
+.feedEditBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: color 0.1s, background-color 0.1s;
+}
+.feedRow:hover .feedEditBtn { display: flex; }
+.feedEditBtn:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-tertiary);
+}

@@ -1,0 +1,101 @@
+.hud {
+  position: fixed;
+  bottom: var(--space-5);
+  left: var(--space-5);
+  z-index: 300;
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+
+  /* Hidden by default — transition on both opacity and transform */
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.hud[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* ── Prefix "g →" ─────────────────────────── */
+.prefix {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: var(--space-3);
+  border-right: 1px solid var(--color-border);
+}
+
+.arrow {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+/* ── Completion list ──────────────────────── */
+.completions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.completion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* ── Shared kbd styling ───────────────────── */
+.key {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+
+  /* Keycap look */
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  padding: 1px 6px;
+  line-height: 1.6;
+
+  /* Pulse on the g key when pending */
+  .prefix & {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-subtle);
+    animation: pulse 1s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+.label {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+/* ── Mobile: smaller, at the bottom-center ── */
+@media (max-width: 640px) {
+  .hud {
+    left: 50%;
+    transform: translateX(-50%) translateY(6px) scale(0.97);
+    bottom: var(--space-4);
+  }
+  .hud[data-visible='true'] {
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
