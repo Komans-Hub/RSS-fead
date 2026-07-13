@@ -2,9 +2,9 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { Feed, Category, FeedItem } from '@/types';
 
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 //  Feed Store  (categories + feed metadata)
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 
 interface FeedState {
   feeds: Feed[];
@@ -105,14 +105,14 @@ export const useFeedStore = create<FeedState>()(
   )
 );
 
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 //  Item State Map  (persisted — small, written often)
 //
 //  Only stores the mutable per-item flags: isRead and isBookmarked.
 //  Kept as plain Record<id, flags> so serialisation is O(n) in flag count,
 //  not O(n * articleSize). A 500-article state map is ~15 KB; the full
 //  item array with content would be 300–500 KB.
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 
 interface ItemFlags {
   isRead: boolean;
@@ -160,14 +160,14 @@ export const useItemStateMap = create<ItemStateMapStore>()(
   )
 );
 
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 //  Item Content Store  (persisted — large, written rarely)
 //
 //  Stores the full article content array. Only written when new articles
 //  are fetched or a feed is removed. Never written on read/bookmark toggles.
 //  Uses a throttled storage adapter so rapid addItems calls (e.g. refreshing
 //  5 feeds concurrently) don't hammer localStorage on every intermediate state.
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 
 /** Throttle writes to localStorage: buffer updates and flush after quiet period. */
 function throttledLocalStorage(delayMs = 1500) {
@@ -175,7 +175,7 @@ function throttledLocalStorage(delayMs = 1500) {
   let pendingKey = '';
   let pendingValue = '';
 
-  return createJSONStorage<ItemContentPersistedState>(() => ({
+  return createJSONStorage<string>(() => ({
     getItem: (key) => localStorage.getItem(key),
     setItem: (key, value) => {
       pendingKey   = key;
@@ -201,17 +201,8 @@ interface ItemContentState {
   setLoading:        (loading: boolean) => void;
 }
 
-type PersistedFeedItem = Omit<FeedItem, 'isRead' | 'isBookmarked' | 'publishedAt' | 'fetchedAt'> & {
-  publishedAt: string;
-  fetchedAt: string;
-};
-
-type ItemContentPersistedState = {
-  items: PersistedFeedItem[];
-};
-
 export const useItemContentStore = create<ItemContentState>()(
-  persist<ItemContentState, [], [], ItemContentPersistedState>(
+  persist(
     (set, get) => ({
       items: [],
       isLoading: false,
@@ -258,13 +249,13 @@ export const useItemContentStore = create<ItemContentState>()(
   )
 );
 
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 //  useItemStore  —  unified read-only view
 //
 //  Merges content + flags into FeedItem[] for components that need
 //  the full shape. Only recomputes when either store changes.
 //  For write operations call useItemStateMap or useItemContentStore directly.
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 
 interface ItemStore {
   items: FeedItem[];
@@ -321,7 +312,7 @@ export const useItemStore = create<ItemStore>()((set, get, api) => {
     items:     mergeFlags(initialContent, initialFlags),
     isLoading: initialLoading,
 
-    // ── Content writes ──────────────────────────
+    // -- Content writes --------------------------
     addItems: (items) => {
       useItemContentStore.getState().addItems(items);
       // Seed flags for new items (isRead: false, isBookmarked: false)
@@ -349,7 +340,7 @@ export const useItemStore = create<ItemStore>()((set, get, api) => {
 
     setLoading: (v) => useItemContentStore.getState().setLoading(v),
 
-    // ── Flag writes (fast — small store, no throttle) ──
+    // -- Flag writes (fast — small store, no throttle) --
     markRead:   (id) => useItemStateMap.getState().setRead(id, true),
     markUnread: (id) => useItemStateMap.getState().setRead(id, false),
 
@@ -370,7 +361,7 @@ export const useItemStore = create<ItemStore>()((set, get, api) => {
       useItemStateMap.getState().toggleBookmark(id, current);
     },
 
-    // ── Selectors ────────────────────────────────
+    // -- Selectors --------------------------------
     getItemsByFeed:     (feedId)     => get().items.filter((i) => i.feedId === feedId),
     getItemsByCategory: (categoryId) => get().items.filter((i) => i.categoryId === categoryId),
     getBookmarked:      ()           => get().items.filter((i) => i.isBookmarked),

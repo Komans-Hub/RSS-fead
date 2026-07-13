@@ -1,6 +1,6 @@
 import type { Feed, FeedItem, Category } from '@/types';
 
-// ── Date helpers ──────────────────────────────────────────────
+// -- Date helpers ----------------------------------------------
 
 export function formatRelativeTime(date: Date): string {
   const now = Date.now();
@@ -51,7 +51,7 @@ export function groupItemsByDate(items: FeedItem[]): { label: string; items: Fee
   return Array.from(groups.entries()).map(([label, items]) => ({ label, items }));
 }
 
-// ── Favicon helpers ───────────────────────────────────────────
+// -- Favicon helpers -------------------------------------------
 
 export function getFaviconUrl(feed: Feed): string {
   if (feed.faviconUrl) return feed.faviconUrl;
@@ -86,7 +86,7 @@ export function getAvatarColor(str: string): string {
   return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
 }
 
-// ── Text helpers ──────────────────────────────────────────────
+// -- Text helpers ----------------------------------------------
 
 export function stripHtml(html: string): string {
   return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
@@ -97,7 +97,7 @@ export function truncate(str: string, maxLen: number): string {
   return str.slice(0, maxLen).replace(/\s+\S*$/, '') + '…';
 }
 
-// ── Unread count helpers ──────────────────────────────────────
+// -- Unread count helpers --------------------------------------
 
 export function totalUnread(feeds: Feed[]): number {
   return feeds.reduce((sum, f) => sum + f.unreadCount, 0);
@@ -109,13 +109,13 @@ export function categoryUnread(feeds: Feed[], categoryId: string): number {
     .reduce((sum, f) => sum + f.unreadCount, 0);
 }
 
-// ── Sort helpers ──────────────────────────────────────────────
+// -- Sort helpers ----------------------------------------------
 
 export function sortedCategories(categories: Category[]): Category[] {
   return [...categories].sort((a, b) => a.order - b.order);
 }
 
-// ── Favicon helpers ───────────────────────────────────────────
+// -- Favicon helpers -------------------------------------------
 // Returns Google's favicon CDN URL for a given site URL or feed URL.
 // Works for ~98% of public sites vs ~60% for raw /favicon.ico guesses.
 
@@ -128,7 +128,7 @@ export function googleFaviconUrl(siteOrFeedUrl: string): string {
   }
 }
 
-// ── Stable item ID ────────────────────────────────────────────
+// -- Stable item ID --------------------------------------------
 // Derives a deterministic ID from a feed item's guid and its parent feedId.
 // Using this instead of Date.now() means re-fetching the same article always
 // produces the same ID, so isRead / isBookmarked state survives refreshes.

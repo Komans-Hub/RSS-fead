@@ -1,0 +1,81 @@
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 var(--space-5);
+  gap: var(--space-1);
+}
+.tab {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-3);
+  font-size: var(--text-sm); font-weight: var(--font-medium);
+  color: var(--color-text-secondary);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab:hover { color: var(--color-text-primary); }
+.tab[data-active='true'] { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+
+.importPane, .exportPane { display: flex; flex-direction: column; gap: var(--space-4); }
+.hint { font-size: var(--text-sm); color: var(--color-text-secondary); line-height: var(--leading-relaxed); }
+.error { font-size: var(--text-sm); color: var(--color-error); background: color-mix(in srgb, var(--color-error) 8%, transparent); border: 1px solid color-mix(in srgb, var(--color-error) 20%, transparent); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); }
+
+.dropZone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-2); padding: var(--space-10) var(--space-6);
+  border: 2px dashed var(--color-border); border-radius: var(--radius-lg);
+  background-color: var(--color-bg-secondary);
+  cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
+  text-align: center;
+}
+.dropZone:hover, .dropZone[data-dragging='true'] {
+  border-color: var(--color-accent); background-color: var(--color-accent-subtle);
+}
+.dropIcon { color: var(--color-text-tertiary); }
+.dropZone:hover .dropIcon, .dropZone[data-dragging='true'] .dropIcon { color: var(--color-accent); }
+.dropText { font-size: var(--text-sm); font-weight: var(--font-medium); color: var(--color-text-secondary); }
+.dropHint { font-size: var(--text-xs); color: var(--color-text-tertiary); }
+.hiddenInput { display: none; }
+
+.importResult { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--space-6) 0; text-align: center; }
+.successIcon { color: var(--color-success); }
+.resultTitle { font-size: var(--text-lg); font-weight: var(--font-semibold); color: var(--color-text-primary); }
+.resultStats { display: flex; gap: var(--space-6); }
+.stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.stat[data-warn] { color: var(--color-warning); flex-direction: row; gap: 4px; }
+.statNum { font-size: var(--text-xl); font-weight: var(--font-bold); color: var(--color-text-primary); }
+.statLabel { font-size: var(--text-xs); color: var(--color-text-tertiary); }
+.importAnother { font-size: var(--text-sm); color: var(--color-accent); padding: var(--space-2) var(--space-4); border: 1px solid var(--color-accent); border-radius: var(--radius-md); transition: background-color 0.15s; }
+.importAnother:hover { background-color: var(--color-accent-subtle); }
+.importAnother:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Post-import fetch progress ────────────────── */
+.fetchProgress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+.fetchBar {
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.fetchFill {
+  height: 100%;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+  min-width: 4px;
+}
+
+.exportStats { display: flex; gap: var(--space-8); padding: var(--space-4); background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.exportStat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.exportNum { font-size: var(--text-xl); font-weight: var(--font-bold); color: var(--color-text-primary); }
+.exportLabel { font-size: var(--text-xs); color: var(--color-text-tertiary); }
+.noFeeds { font-size: var(--text-sm); color: var(--color-text-tertiary); text-align: center; padding: var(--space-4); }

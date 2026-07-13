@@ -7,7 +7,7 @@ import styles from './LandingPage.module.css';
 
 function loadGuestData() {
   useFeedStore.setState({ categories: MOCK_CATEGORIES, feeds: MOCK_FEEDS });
-  useItemStore.getState().setItems(MOCK_ITEMS);
+  useItemStore.setState({ items: MOCK_ITEMS });
 }
 
 export function LandingPage() {
@@ -22,7 +22,7 @@ export function LandingPage() {
 
   return (
     <div className={styles.page}>
-      {/* ── Nav ─────────────────────────────── */}
+      {/* -- Nav ------------------------------- */}
       <nav className={styles.nav}>
         <div className={styles.navInner}>
           <span className={styles.logo}>
@@ -41,7 +41,7 @@ export function LandingPage() {
         </div>
       </nav>
 
-      {/* ── Hero ────────────────────────────── */}
+      {/* -- Hero ------------------------------ */}
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <div className={styles.heroBadge}>RSS & Atom feed reader</div>
@@ -66,7 +66,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ── Features ────────────────────────── */}
+      {/* -- Features -------------------------- */}
       <section className={styles.features}>
         <div className={styles.featuresInner}>
           <h2 className={styles.featuresHeading}>Everything in one place</h2>
@@ -82,7 +82,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ── CTA strip ───────────────────────── */}
+      {/* -- CTA strip ------------------------- */}
       <section className={styles.ctaStrip}>
         <h2>Ready to read better?</h2>
         <div className={styles.heroCtas}>

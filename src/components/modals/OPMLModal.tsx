@@ -21,7 +21,7 @@ export function OPMLModal() {
   const [error, setError] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
 
-  // ── Import ──────────────────────────────────
+  // -- Import ----------------------------------
   const processFile = async (file: File) => {
     setError('');
     setResult(null);
@@ -95,7 +95,7 @@ export function OPMLModal() {
     if (file) processFile(file);
   };
 
-  // ── Export ──────────────────────────────────
+  // -- Export ----------------------------------
   const handleExport = () => {
     const exportFeeds = feeds.map(f => ({
       title: f.title,

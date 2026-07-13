@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuthStore } from '@/stores/authStore';
+import { Loader } from 'lucide-react';
+import { useAuthStore, registerUser, loginUser } from '@/stores/authStore';
 import { useFeedStore, useItemStore } from '@/stores/feedStore';
 import { MOCK_CATEGORIES, MOCK_FEEDS, MOCK_ITEMS } from '@/data/mockData';
 import styles from './AuthPages.module.css';
@@ -10,108 +11,231 @@ function loadGuestData() {
   useItemStore.setState({ items: MOCK_ITEMS });
 }
 
-// ── Sign In ────────────────────────────────────
+// -- Sign In ------------------------------------
 
 export function SignInPage() {
   const navigate = useNavigate();
-  const { signInMock } = useAuthStore();
-  const [email, setEmail] = useState('');
+  const { signInFromCred } = useAuthStore();
+  const [email, setEmail]       = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [error, setError]       = useState('');
+  const [loading, setLoading]   = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !password) { setError('Please fill in all fields.'); return; }
-    const name = email.split('@')[0].replace(/[._-]/g, ' ');
-    signInMock(email, name.charAt(0).toUpperCase() + name.slice(1));
+    setError('');
+
+    if (!email.trim() || !password) {
+      setError('Please fill in all fields.');
+      return;
+    }
+
+    setLoading(true);
+    const result = await loginUser(email, password);
+    setLoading(false);
+
+    if (!result.ok) {
+      // Deliberately vague: don't reveal whether the email exists
+      setError('Incorrect email or password.');
+      return;
+    }
+
+    signInFromCred(result.user);
     navigate('/dashboard');
   };
 
   return (
     <AuthLayout title="Welcome back" subtitle="Sign in to your Frontpage account">
-      <form onSubmit={handleSubmit} className={styles.form}>
-        {error && <p className={styles.error}>{error}</p>}
+      <form onSubmit={handleSubmit} className={styles.form} noValidate>
+        {error && <p className={styles.error} role="alert">{error}</p>}
+
         <label className={styles.label}>
           Email
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-            className={styles.input} placeholder="you@example.com" autoFocus />
+          <input
+            type="email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            className={styles.input}
+            placeholder="you@example.com"
+            autoComplete="email"
+            autoFocus
+            disabled={loading}
+          />
         </label>
+
         <label className={styles.label}>
           Password
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-            className={styles.input} placeholder="••••••••" />
+          <input
+            type="password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            className={styles.input}
+            placeholder="••••••••"
+            autoComplete="current-password"
+            disabled={loading}
+          />
         </label>
-        <button type="submit" className={styles.submit}>Sign in</button>
+
+        <button type="submit" className={styles.submit} disabled={loading}>
+          {loading ? <><Loader size={14} className={styles.spinner} /> Signing in…</> : 'Sign in'}
+        </button>
+
         <p className={styles.switch}>
           Don't have an account? <Link to="/auth/signup">Sign up</Link>
         </p>
         <p className={styles.orDivider}>or</p>
-        <GuestButton />
+        <GuestButton disabled={loading} />
       </form>
     </AuthLayout>
   );
 }
 
-// ── Sign Up ────────────────────────────────────
+// -- Sign Up ------------------------------------
 
 export function SignUpPage() {
   const navigate = useNavigate();
-  const { signInMock } = useAuthStore();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const { signInFromCred } = useAuthStore();
+  const [name, setName]         = useState('');
+  const [email, setEmail]       = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [confirm, setConfirm]   = useState('');
+  const [error, setError]       = useState('');
+  const [loading, setLoading]   = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !email || !password) { setError('Please fill in all fields.'); return; }
-    if (password.length < 6) { setError('Password must be at least 6 characters.'); return; }
-    signInMock(email, name);
+    setError('');
+
+    // Client-side pre-checks (fast, no async needed)
+    if (!name.trim() || !email.trim() || !password || !confirm) {
+      setError('Please fill in all fields.');
+      return;
+    }
+    if (password !== confirm) {
+      setError('Passwords do not match.');
+      return;
+    }
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
+      return;
+    }
+
+    setLoading(true);
+    const result = await registerUser(email, password, name);
+    setLoading(false);
+
+    if (!result.ok) {
+      switch (result.error) {
+        case 'email_taken':
+          setError('An account with this email already exists. Try signing in instead.');
+          break;
+        case 'invalid_email':
+          setError('Please enter a valid email address.');
+          break;
+        case 'weak_password':
+          setError('Password must be at least 8 characters.');
+          break;
+      }
+      return;
+    }
+
+    signInFromCred(result.user);
     navigate('/dashboard');
   };
 
   return (
     <AuthLayout title="Create your account" subtitle="Start your personalized reading dashboard">
-      <form onSubmit={handleSubmit} className={styles.form}>
-        {error && <p className={styles.error}>{error}</p>}
+      <form onSubmit={handleSubmit} className={styles.form} noValidate>
+        {error && <p className={styles.error} role="alert">{error}</p>}
+
         <label className={styles.label}>
           Name
-          <input type="text" value={name} onChange={(e) => setName(e.target.value)}
-            className={styles.input} placeholder="Your name" autoFocus />
+          <input
+            type="text"
+            value={name}
+            onChange={e => setName(e.target.value)}
+            className={styles.input}
+            placeholder="Your name"
+            autoComplete="name"
+            autoFocus
+            disabled={loading}
+          />
         </label>
+
         <label className={styles.label}>
           Email
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-            className={styles.input} placeholder="you@example.com" />
+          <input
+            type="email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            className={styles.input}
+            placeholder="you@example.com"
+            autoComplete="email"
+            disabled={loading}
+          />
         </label>
+
         <label className={styles.label}>
           Password
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-            className={styles.input} placeholder="At least 6 characters" />
+          <input
+            type="password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            className={styles.input}
+            placeholder="At least 8 characters"
+            autoComplete="new-password"
+            disabled={loading}
+          />
         </label>
-        <button type="submit" className={styles.submit}>Create account</button>
+
+        <label className={styles.label}>
+          Confirm password
+          <input
+            type="password"
+            value={confirm}
+            onChange={e => setConfirm(e.target.value)}
+            className={styles.input}
+            placeholder="Repeat your password"
+            autoComplete="new-password"
+            disabled={loading}
+          />
+        </label>
+
+        <button type="submit" className={styles.submit} disabled={loading}>
+          {loading
+            ? <><Loader size={14} className={styles.spinner} /> Creating account…</>
+            : 'Create account'}
+        </button>
+
         <p className={styles.switch}>
           Already have an account? <Link to="/auth/signin">Sign in</Link>
         </p>
         <p className={styles.orDivider}>or</p>
-        <GuestButton />
+        <GuestButton disabled={loading} />
       </form>
     </AuthLayout>
   );
 }
 
-// ── Shared ─────────────────────────────────────
+// -- Shared -------------------------------------
 
-function GuestButton() {
+function GuestButton({ disabled }: { disabled?: boolean }) {
   const navigate = useNavigate();
   const { enterGuestMode } = useAuthStore();
+
   const handleGuest = () => {
     enterGuestMode();
     loadGuestData();
     navigate('/dashboard');
   };
+
   return (
-    <button type="button" onClick={handleGuest} className={styles.guestBtn}>
+    <button
+      type="button"
+      onClick={handleGuest}
+      className={styles.guestBtn}
+      disabled={disabled}
+    >
       Continue as Guest
     </button>
   );

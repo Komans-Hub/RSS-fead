@@ -41,7 +41,7 @@ export function ReaderView() {
 
   return (
     <div className={styles.root}>
-      {/* ── Reader toolbar ───────────────────── */}
+      {/* -- Reader toolbar --------------------- */}
       <div className={styles.toolbar}>
         <button className={styles.backBtn} onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft size={16} />
@@ -94,7 +94,7 @@ export function ReaderView() {
         </div>
       </div>
 
-      {/* ── Article content ──────────────────── */}
+      {/* -- Article content -------------------- */}
       <div className={styles.article}>
         {/* Source info */}
         <div className={styles.source}>
@@ -159,7 +159,7 @@ export function ReaderView() {
         </div>
       </div>
 
-      {/* ── Bottom nav ───────────────────────── */}
+      {/* -- Bottom nav ------------------------- */}
       <div className={styles.bottomNav}>
         {prevItem ? (
           <Link to={`/dashboard/item/${prevItem.id}`} className={styles.bottomNavItem}>

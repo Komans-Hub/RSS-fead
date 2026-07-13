@@ -1,6 +1,6 @@
 import type { OPMLFeed, OPMLImportResult } from '@/types';
 
-// ── OPML Parser ───────────────────────────────────────────────
+// -- OPML Parser -----------------------------------------------
 
 export function parseOPML(xmlString: string): OPMLImportResult {
   const parser = new DOMParser();
@@ -60,7 +60,7 @@ export function parseOPML(xmlString: string): OPMLImportResult {
         }
 
         // Still recurse for deeply nested outlines
-        if (hasChildren) walkOutlines(outline, (inheritedCategory ?? title) || undefined);
+        if (hasChildren) walkOutlines(outline, inheritedCategory ?? (title || undefined));
       } else if (hasChildren) {
         // It's a category/folder — use its title as the category name for children
         const catName = title || undefined;
@@ -80,7 +80,7 @@ export function parseOPML(xmlString: string): OPMLImportResult {
   return { feeds, duplicates, invalid };
 }
 
-// ── OPML Exporter ─────────────────────────────────────────────
+// -- OPML Exporter ---------------------------------------------
 
 export interface OPMLExportFeed {
   title: string;
@@ -138,7 +138,7 @@ export function generateOPML(
   return lines.join('\n');
 }
 
-// ── Helpers ───────────────────────────────────────────────────
+// -- Helpers ---------------------------------------------------
 
 function isValidUrl(url: string): boolean {
   try { new URL(url); return true; } catch { return false; }

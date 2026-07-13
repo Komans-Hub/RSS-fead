@@ -1,9 +1,9 @@
 import type { ParsedFeed, ParsedFeedItem, FeedFormat } from '@/types';
 
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 //  Feed Parser  (RSS 1/2 + Atom, no dependencies)
 //  Works in-browser via DOMParser
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 
 export async function parseFeedFromUrl(url: string): Promise<ParsedFeed> {
   // Use allorigins CORS proxy for client-side fetching
@@ -31,7 +31,7 @@ export function parseFeedXml(xml: string, sourceUrl: string): ParsedFeed {
   throw new Error('Unrecognized feed format: ' + root);
 }
 
-// ── Atom ──────────────────────────────────────
+// -- Atom --------------------------------------
 
 function parseAtom(doc: Document, sourceUrl: string): ParsedFeed {
   const t = (sel: string) => text(doc, sel);
@@ -64,7 +64,7 @@ function parseAtom(doc: Document, sourceUrl: string): ParsedFeed {
   };
 }
 
-// ── RSS 2.0 ───────────────────────────────────
+// -- RSS 2.0 -----------------------------------
 
 function parseRss2(doc: Document, sourceUrl: string): ParsedFeed {
   const channel = doc.querySelector('channel');
@@ -103,7 +103,7 @@ function parseRss2(doc: Document, sourceUrl: string): ParsedFeed {
   };
 }
 
-// ── RSS 1.0 / RDF ────────────────────────────
+// -- RSS 1.0 / RDF ----------------------------
 
 function parseRss1(doc: Document, sourceUrl: string): ParsedFeed {
   const channel = doc.querySelector('channel');
@@ -133,7 +133,7 @@ function parseRss1(doc: Document, sourceUrl: string): ParsedFeed {
   };
 }
 
-// ── DOM helpers ───────────────────────────────
+// -- DOM helpers -------------------------------
 
 function text(parent: Document | Element | null, selector: string): string {
   if (!parent) return '';
@@ -191,7 +191,7 @@ function linkHref(parent: Document | Element, rel: string): string {
   return '';
 }
 
-// ── Text helpers ──────────────────────────────
+// -- Text helpers ------------------------------
 
 function makeExcerpt(html: string, maxLen = 280): string {
   const plain = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -225,7 +225,7 @@ function siteFromUrl(feedUrl: string): string {
   try { return new URL(feedUrl).origin; } catch { return feedUrl; }
 }
 
-// ── Date parser ───────────────────────────────
+// -- Date parser -------------------------------
 // Handles: ISO 8601, RFC 822/2822, common variants
 
 const DATE_FORMATS = [

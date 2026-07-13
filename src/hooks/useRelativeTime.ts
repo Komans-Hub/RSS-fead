@@ -9,12 +9,7 @@ export function useRelativeTime(date: Date) {
     else if (diff < 2) relative = 'Yesterday';
     else if (diff < 7) relative = format(date, 'EEEE');
     else               relative = format(date, 'MMM d');
-    return {
-      relative,
-      full: format(date, 'PPpp'),
-      absolute: format(date, 'PPp'),
-      dateOnly: format(date, 'PPP'),
-    };
+    return { relative, absolute: format(date, 'PPp'), dateOnly: format(date, 'PPP') };
   }, [date]);
 }
 

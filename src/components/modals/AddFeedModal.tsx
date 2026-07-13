@@ -25,7 +25,7 @@ export function AddFeedModal() {
 
   useEffect(() => { inputRef.current?.focus(); }, []);
 
-  // ── Validate & fetch ──────────────────────────
+  // -- Validate & fetch --------------------------
   const handleValidate = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -47,7 +47,7 @@ export function AddFeedModal() {
     }
   };
 
-  // ── Add feed ──────────────────────────────────
+  // -- Add feed ----------------------------------
   const handleAdd = () => {
     if (!parsed) return;
 
@@ -113,7 +113,7 @@ export function AddFeedModal() {
         </div>
 
         <div className={styles.body}>
-          {/* ── Input step ──────────────────── */}
+          {/* -- Input step -------------------- */}
           {(step === 'input' || step === 'error') && (
             <form onSubmit={handleValidate} className={addStyles.form}>
               <p className={addStyles.hint}>
@@ -161,7 +161,7 @@ export function AddFeedModal() {
             </form>
           )}
 
-          {/* ── Loading ─────────────────────── */}
+          {/* -- Loading ----------------------- */}
           {step === 'loading' && (
             <div className={addStyles.loading}>
               <Loader size={28} className={addStyles.loadingSpinner} />
@@ -170,7 +170,7 @@ export function AddFeedModal() {
             </div>
           )}
 
-          {/* ── Preview ─────────────────────── */}
+          {/* -- Preview ----------------------- */}
           {step === 'preview' && parsed && (
             <div className={addStyles.preview}>
               <div className={addStyles.previewCard}>

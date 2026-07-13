@@ -1,8 +1,8 @@
 import type { Category, Feed, FeedItem } from '@/types';
 
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 //  Categories
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 export const MOCK_CATEGORIES: Category[] = [
   { id: 'cat-frontend', userId: 'guest', name: 'Frontend', order: 0, createdAt: new Date('2026-01-01') },
   { id: 'cat-design', userId: 'guest', name: 'Design', order: 1, createdAt: new Date('2026-01-01') },
@@ -11,9 +11,9 @@ export const MOCK_CATEGORIES: Category[] = [
   { id: 'cat-ai', userId: 'guest', name: 'AI & ML', order: 4, createdAt: new Date('2026-01-01') },
 ];
 
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 //  Feeds
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 export const MOCK_FEEDS: Feed[] = [
   // Frontend
   {
@@ -202,9 +202,9 @@ export const MOCK_FEEDS: Feed[] = [
   },
 ];
 
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 //  Helper to build a feed item
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 let itemCounter = 0;
 function item(
   feedId: string,
@@ -243,7 +243,7 @@ const h = (n: number) => new Date(now.getTime() - n * 3_600_000);
 const d = (n: number) => new Date(now.getTime() - n * 86_400_000);
 
 export const MOCK_ITEMS: FeedItem[] = [
-  // ── TODAY ────────────────────────────────────────────────────
+  // -- TODAY ----------------------------------------------------
   item('feed-css-tricks', 'CSS-Tricks', 'https://css-tricks.com/favicon.ico', 'cat-frontend', 'Frontend',
     'The Resurgence of CSS Grid Subgrid',
     'https://css-tricks.com/css-grid-subgrid/',
@@ -305,7 +305,7 @@ export const MOCK_ITEMS: FeedItem[] = [
     'Cold starts are the original sin of serverless. Fluid Compute is our new execution model that keeps functions warm without the cost of a dedicated instance. Here\'s how it works under the hood, and how much latency improvement you can expect.',
     h(10)),
 
-  // ── YESTERDAY ────────────────────────────────────────────────
+  // -- YESTERDAY ------------------------------------------------
   item('feed-josh-comeau', 'Josh W. Comeau', 'https://www.joshwcomeau.com/favicon.ico', 'cat-frontend', 'Frontend',
     'CSS Animations: From "It Works" to "It Feels Good"',
     'https://www.joshwcomeau.com/animation/css-transitions/',
@@ -352,7 +352,7 @@ export const MOCK_ITEMS: FeedItem[] = [
     'I collected data from 200 engineering teams on how tech debt impacts velocity. The results: teams with high self-reported debt ship 35% slower and have 2x more production incidents. But the relationship between debt and team size is more complex than you\'d expect.',
     d(1), false, true),
 
-  // ── 2 DAYS AGO ───────────────────────────────────────────────
+  // -- 2 DAYS AGO -----------------------------------------------
   item('feed-mdn', 'MDN Blog', 'https://developer.mozilla.org/favicon-48x48.cbbd161b.png', 'cat-frontend', 'Frontend',
     'Interop 2026: What the Browser Compatibility Initiative Means for Developers',
     'https://developer.mozilla.org/en-US/blog/interop-2026/',
@@ -389,7 +389,7 @@ export const MOCK_ITEMS: FeedItem[] = [
     'What does it mean for an AI to have a genuine character? This post from our alignment team explores how we think about consistency, honesty, and values in Claude — and why we believe a stable, authentic character is both achievable and important for safety.',
     d(2), false, true),
 
-  // ── 3 DAYS AGO ───────────────────────────────────────────────
+  // -- 3 DAYS AGO -----------------------------------------------
   item('feed-josh-comeau', 'Josh W. Comeau', 'https://www.joshwcomeau.com/favicon.ico', 'cat-frontend', 'Frontend',
     'The End of the JavaScript Build Tool Era? Vite, Rolldown, and What\'s Next',
     'https://www.joshwcomeau.com/javascript/build-tools-2026/',

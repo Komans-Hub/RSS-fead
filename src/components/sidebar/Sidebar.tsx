@@ -38,7 +38,7 @@ export function Sidebar() {
 
   return (
     <div className={styles.sidebar}>
-      {/* ── Primary nav ───────────────────────── */}
+      {/* -- Primary nav ------------------------- */}
       <div className={styles.section}>
         <NavLink to="/dashboard" end className={({ isActive }) => styles.navItem + (isActive ? ' ' + styles.active : '')}>
           <Inbox size={15} className={styles.navIcon} />
@@ -52,7 +52,7 @@ export function Sidebar() {
         </NavLink>
       </div>
 
-      {/* ── Categories ────────────────────────── */}
+      {/* -- Categories -------------------------- */}
       <div className={styles.section}>
         <div className={styles.sectionHeader}>
           <span className={styles.sectionLabel}>CATEGORIES</span>
@@ -77,7 +77,7 @@ export function Sidebar() {
         )}
       </div>
 
-      {/* ── Uncategorized ─────────────────────── */}
+      {/* -- Uncategorized ----------------------- */}
       {uncategorized.length > 0 && (
         <div className={styles.section}>
           <div className={styles.sectionLabel}>UNCATEGORIZED</div>
@@ -85,14 +85,14 @@ export function Sidebar() {
         </div>
       )}
 
-      {/* ── Actions ───────────────────────────── */}
+      {/* -- Actions ----------------------------- */}
       <div className={styles.actions}>
         <button className={styles.actionBtn} onClick={() => openModal('opml-import')} title="Import / Export OPML">
           <Upload size={13} /> Import / Export
         </button>
       </div>
 
-      {/* ── Health status ─────────────────────── */}
+      {/* -- Health status ----------------------- */}
       <div className={styles.healthBar}>
         <HealthStatus errorCount={errorCount} staleCount={staleCount} total={feeds.length} />
       </div>

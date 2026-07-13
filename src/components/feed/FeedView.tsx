@@ -41,7 +41,7 @@ export function FeedView() {
     [categoryId, categories]
   );
 
-  // ── Filter ───────────────────────────────────
+  // -- Filter -----------------------------------
   const filteredItems = useMemo<FeedItem[]>(() => {
     if (isSaved)      return items.filter(i => i.isBookmarked);
     if (feedId)       return items.filter(i => i.feedId === feedId);
@@ -49,7 +49,7 @@ export function FeedView() {
     return items;
   }, [items, isSaved, feedId, categoryId]);
 
-  // ── Sort ──────────────────────────────────────
+  // -- Sort --------------------------------------
   const sortedItems = useMemo<FeedItem[]>(() => {
     const list = [...filteredItems];
     switch (sort) {
@@ -69,7 +69,7 @@ export function FeedView() {
   );
   const hasMore = visibleItems.length < sortedItems.length;
 
-  // ── Unread count ──────────────────────────────
+  // -- Unread count ------------------------------
   const unreadCount = useMemo(() => {
     if (isSaved)    return 0;
     if (feedId)     return feeds.find(f => f.id === feedId)?.unreadCount ?? 0;
@@ -77,13 +77,13 @@ export function FeedView() {
     return totalUnread(feeds);
   }, [isSaved, feedId, categoryId, feeds]);
 
-  // ── View title ────────────────────────────────
+  // -- View title --------------------------------
   const viewTitle = useMemo(
     () => isSaved ? 'Saved' : currentFeed?.title ?? currentCat?.name ?? 'All Items',
     [isSaved, currentFeed, currentCat]
   );
 
-  // ── Infinite scroll ───────────────────────────
+  // -- Infinite scroll ---------------------------
   useEffect(() => {
     if (!loadMoreRef.current || !hasMore) return;
     const obs = new IntersectionObserver(
@@ -104,7 +104,7 @@ export function FeedView() {
     card?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [selectedId]);
 
-  // ── Refresh ───────────────────────────────────
+  // -- Refresh -----------------------------------
   const handleRefresh = useCallback(async () => {
     setIsRefreshing(true);
     const feedsToRefresh = feedId   ? feeds.filter(f => f.id === feedId)
@@ -122,14 +122,14 @@ export function FeedView() {
     });
   }, [feeds, feedId, categoryId]);
 
-  // ── Mark all read ─────────────────────────────
+  // -- Mark all read -----------------------------
   const handleMarkAllRead = useCallback(() => {
     if (feedId)          { markAllReadForFeed(feedId); useFeedStore.getState().updateFeed(feedId, { unreadCount: 0 }); }
     else if (categoryId) { markAllReadForCategory(categoryId); feeds.filter(f => f.categoryId === categoryId).forEach(f => useFeedStore.getState().updateFeed(f.id, { unreadCount: 0 })); }
     else                 { markAllRead(); feeds.forEach(f => useFeedStore.getState().updateFeed(f.id, { unreadCount: 0 })); }
   }, [feedId, categoryId, feeds, markAllRead, markAllReadForFeed, markAllReadForCategory]);
 
-  // ── Keyboard navigation + article actions ────
+  // -- Keyboard navigation + article actions ----
   // Declared after handleRefresh so the closure always captures the live callback.
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -137,7 +137,7 @@ export function FeedView() {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if ((e.target as HTMLElement).isContentEditable) return;
 
-      // ── Navigation ──────────────────────────
+      // -- Navigation --------------------------
       if (e.key === 'j' || e.key === 'ArrowDown') {
         e.preventDefault();
         setSelectedId(prev => {
@@ -161,7 +161,7 @@ export function FeedView() {
         return;
       }
 
-      // ── Article actions (require a selected item) ──
+      // -- Article actions (require a selected item) --
       if (!selectedId) return;
       const selected = visibleItems.find(i => i.id === selectedId);
       if (!selected) return;
@@ -190,7 +190,7 @@ export function FeedView() {
     return () => window.removeEventListener('keydown', handler);
   }, [visibleItems, selectedId, handleRefresh, toggleBookmark, markRead, markUnread, decrementUnread, incrementUnread]);
 
-  // ── Grouped (list mode) ───────────────────────
+  // -- Grouped (list mode) -----------------------
   const groups = useMemo(() => groupItemsByDate(visibleItems), [visibleItems]);
 
   const hasFeedsAtAll = feeds.length > 0;
